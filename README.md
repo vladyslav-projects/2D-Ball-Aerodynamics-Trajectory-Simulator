@@ -43,8 +43,6 @@ Run the simulation:
 ./sim
 ```
 
-*(Note: For best visual results with the Unicode Braille trajectory plot, run in a terminal with UTF-8 support such as Windows Terminal, VS Code Terminal, or a modern Linux/macOS terminal).*
-
 ## Example Output
 
 Testing a **Baseball** on **Earth** (`G = 9.81 m/s²`, `Air`) with `Force = 140 N`, `Angle = 35°`, and a `-4 m/s` headwind:
