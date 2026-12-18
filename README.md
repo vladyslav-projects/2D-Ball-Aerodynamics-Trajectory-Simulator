@@ -75,10 +75,10 @@ This allows friction during a collision to change both the horizontal velocity a
 - Standard C math library
 
 ### Compile
-##In web browser
+## In web browser
 Just copy the code and paste it into https://www.onlinegdb.com/online_c_compiler
 
-##Manual
+## Manual
 Run the following command in the project directory:
 
 ```bash
