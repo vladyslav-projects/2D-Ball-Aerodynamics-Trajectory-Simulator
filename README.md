@@ -76,7 +76,7 @@ This allows friction during a collision to change both the horizontal velocity a
 
 ### Compile
 ## In web browser
-Just copy the code and paste it into https://onlinegdb.com/rAsqHbhXD
+Just copy the code and paste it into https://onlinegdb.com/_PM-vsR_0
 
 ## Manual
 Run the following command in the project directory:
