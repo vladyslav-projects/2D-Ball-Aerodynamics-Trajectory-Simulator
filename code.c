@@ -35,8 +35,7 @@ typedef struct {
     db d_c_high;                 // Supercritical / high-speed drag coefficient (dimensionless)
     db critical_Reynolds_number; // Critical Reynolds number for drag crisis (dimensionless)
     db A;                        // Cross-sectional / frontal area (m^2)
-    db asymn_c;                  // Asymmetry / aerodynamic torque coefficient (dimensionless)
-    db angle_floor;              // Trajectory angle relative to the ground (rad)
+    db asymn_c;                  // Asymmetry / aerodynamic torque coefficient (dimensionless) 
     db e;                        // Coefficient of restitution (dimensionless)
     db mu;                       // Coefficient of sliding friction (dimensionless)
 } BALL;
@@ -127,8 +126,6 @@ void calc(BALL* ball, V velocity_wind, db force, db angle, db time_force_applied
     ball->x += (ball->h * dt) ;
 
     *t += dt ;
-
-    ball->angle_floor = atan2(ball->v, ball->h) ;
 
     if(ball->y <= ball->r){ 
         ball->y = ball->r ;
@@ -231,7 +228,7 @@ int main()
     ball.h = 0.0;
     int sdin ;
     
-    printf("\nSelect an option.\n1 -> Choose from the presets\n2 -> Write all the specifications manually\n\n");
+    printf("\nSelect an option.\n1 -> Choose from presets\n2 -> Write all specifications manually\n\n");
     if(scanf("%d", &sdin) != 1 || sdin > 2 || sdin < 1 )
         return 1;
 
@@ -406,7 +403,7 @@ if (sdin == 1) {
     if (scanf("%lf", &ball.y) != 1) return 1;
     printf("Throwing force N (e.g. 5): ");
     if (scanf("%lf", &throwing_force) != 1) return 1;
-    printf("Throwing angle rad(e.g. 3.1415 or -1.5): ");
+    printf("Throwing angle grad(e.g. 45 or -45): ");
     if (scanf("%lf", &angle) != 1) return 1;
     printf("Force application time s (e.g. 0.08): ");
     if (scanf("%lf", &force_application_time) != 1) return 1;
@@ -417,10 +414,11 @@ if (sdin == 1) {
     printf("Gas horizontal velocity m/s (e.g. 5 or -5 (+ -> right , - -> left)): ");
     if (scanf("%lf", &(wind.h)) != 1) return 1;
 
-    printf("\nAccuracy (calculating every Xs, e.g. 0.001): ");
+    printf("\nTime step (calculating every Xs, e.g. 0.001): ");
     if (scanf("%lf", &dt) != 1) return 1;
     putchar('\n');
     ball.A = ball.r * ball.r * PI ;
+    angle = (angle*PI)/180 ;
 
     db scale ;
     printf("\nGraph scale (e.g 2): ");
@@ -438,7 +436,7 @@ if (sdin == 1) {
         system("cls");
         printf("Working...\ncalculated %lld times", temp);
         }
-        process(ball, time, 0, temp, 1) ;
+        process(ball, time, 0, temp, scale) ;
             if(temp>10000000000 && ball.y > 1000){ puts("Error 1");break;}
 
             temp++ ;
